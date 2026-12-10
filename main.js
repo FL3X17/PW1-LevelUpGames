@@ -1,4 +1,3 @@
-// Scripts de LevelUp Games
 const juegos = [
   { titulo: "EA Sports FC 26", plataforma: "PS5", genero: "Deportes", precio: 450 },
   { titulo: "Forza Horizon 5", plataforma: "Xbox", genero: "Carreras", precio: 380 },
@@ -14,7 +13,6 @@ const genero = document.querySelector("#genero");
 const lista = document.querySelector("#juegos");
 const contador = document.querySelector("#contador");
 
-// Funcionalidad 1: buscador y filtros del catálogo
 function filtrarJuegos() {
   const texto = buscar.value.trim().toLowerCase();
   const resultado = juegos.filter(j =>
@@ -32,6 +30,7 @@ function filtrarJuegos() {
         <strong>Bs ${j.precio}</strong>
       </div>
     </div>`).join("");
+  if (resultado.length === 0) lista.innerHTML = "<p>No se encontraron juegos.</p>";
 }
 
 buscar.addEventListener("input", filtrarJuegos);
@@ -39,7 +38,6 @@ plataforma.addEventListener("change", filtrarJuegos);
 genero.addEventListener("change", filtrarJuegos);
 filtrarJuegos();
 
-// Funcionalidad 2: formulario de pedido con validación
 const formulario = document.querySelector("#pedido");
 const nombre = document.querySelector("#nombre");
 const correo = document.querySelector("#correo");
