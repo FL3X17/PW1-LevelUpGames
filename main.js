@@ -30,6 +30,7 @@ function filtrarJuegos() {
         <strong>Bs ${j.precio}</strong>
       </div>
     </div>`).join("");
+  if (resultado.length === 0) lista.innerHTML = "<p>No se encontraron juegos.</p>";
 }
 
 buscar.addEventListener("input", filtrarJuegos);
