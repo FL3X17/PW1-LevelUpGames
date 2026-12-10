@@ -1,18 +1,88 @@
-<!-- Archivo principal: aquí se conecta el diseño con los estilos y funciones. -->
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PLAY LAB — Tienda de videojuegos</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LevelUp Games – Tienda de videojuegos en línea</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { prefix: 'tw-', corePlugins: { preflight: false } };
+  </script>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<div id="bg"><i></i><i></i><i></i></div>
-<div id="app"></div>
-<div id="toast"></div>
-<script src="main.js"></script>
+  <header>
+    <h1>LevelUp Games</h1>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="inicio" class="tw-shadow-lg tw-text-center">
+      <h2>Bienvenido a LevelUp Games</h2>
+      <p>Tu tienda de videojuegos y accesorios para PS5, Xbox, Nintendo Switch y PC, con precios en bolivianos.</p>
+    </section>
+
+    <section id="catalogo" class="tw-shadow-lg">
+      <h2>Catálogo</h2>
+      <div class="row g-2 mb-3">
+        <div class="col-12 col-md-6">
+          <input id="buscar" class="form-control" type="text" placeholder="Buscar juego...">
+        </div>
+        <div class="col-6 col-md-3">
+          <select id="plataforma" class="form-select">
+            <option value="">Todas las plataformas</option>
+            <option>PS5</option>
+            <option>Xbox</option>
+            <option>Switch</option>
+            <option>PC</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <select id="genero" class="form-select">
+            <option value="">Todos los géneros</option>
+            <option>Aventura</option>
+            <option>Carreras</option>
+            <option>Deportes</option>
+          </select>
+        </div>
+      </div>
+      <p id="contador" class="tw-font-bold"></p>
+      <div id="juegos" class="row g-3"></div>
+    </section>
+
+    <section id="ofertas" class="tw-shadow-lg">
+      <h2>Ofertas</h2>
+      <p>Juegos con descuento de la semana.</p>
+    </section>
+
+    <section id="contacto" class="tw-shadow-lg">
+      <h2>Contacto y pedidos</h2>
+      <p>Escríbenos para hacer tu pedido. Atendemos en La Paz, Bolivia.</p>
+      <form id="pedido" novalidate>
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" class="form-control mb-2" type="text">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" class="form-control mb-2" type="email">
+        <label for="juego">Juego</label>
+        <select id="juego" class="form-select mb-3"></select>
+        <button class="btn btn-success" type="submit">Enviar pedido</button>
+      </form>
+      <p id="mensaje" class="tw-mt-3 tw-font-bold" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>LevelUp Games – Programación Web I, Univalle</p>
+    <p>Integrantes: Josue Cruz Pinto, Jose Sandoval Ventura</p>
+    <p>&copy; 2026 LevelUp Games. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
