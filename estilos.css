@@ -1,52 +1,123 @@
+:root {
+  --fondo: #12101f;
+  --panel: #1a1730;
+  --panel-2: #1e1a35;
+  --morado: #8a2be2;
+  --lila: #b388ff;
+  --neon: #39ff14;
+  --texto: #e8e6f2;
+}
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background-color: #12101f;
-  color: #e8e6f2;
+  background-color: var(--fondo);
+  color: var(--texto);
   line-height: 1.6;
 }
-header {
-  background-color: #1e1a35;
-  padding: 16px 24px;
-  border-bottom: 3px solid #8a2be2;
-}
-header h1 { margin: 0 0 8px 0; color: #b388ff; }
-nav a {
-  display: inline-block;
-  color: #e8e6f2;
-  text-decoration: none;
-  margin-right: 16px;
+
+.barra { background-color: var(--panel-2); border-bottom: 3px solid var(--morado); }
+.marca { color: var(--lila) !important; font-weight: bold; }
+.barra .nav-link { color: var(--texto); font-weight: bold; }
+.barra .nav-link:hover { color: var(--neon); }
+
+.btn-neon {
+  background-color: var(--neon);
+  border-color: var(--neon);
+  color: #12101f;
   font-weight: bold;
 }
-nav a:hover { color: #39ff14; }
-main { padding-top: 24px; }
-section {
+.btn-neon:hover { background-color: #2fd610; border-color: #2fd610; color: #12101f; box-shadow: 0 0 12px var(--neon); }
+
+.hero {
+  background: radial-gradient(circle at 20% 20%, #4b1a8f 0%, transparent 55%),
+              radial-gradient(circle at 80% 80%, #8a2be2 0%, transparent 50%),
+              var(--panel-2);
+  border-bottom: 3px solid var(--morado);
+}
+.neon { color: var(--neon); text-shadow: 0 0 14px rgba(57, 255, 20, .6); }
+
+.seccion {
   margin-bottom: 32px;
   padding: 16px;
-  background-color: #1a1730;
+  background-color: var(--panel);
   border-radius: 8px;
 }
-section h2 { color: #b388ff; }
+.seccion h2 { color: var(--lila); }
+
+.beneficio {
+  height: 100%;
+  padding: 16px;
+  text-align: center;
+  background-color: var(--panel);
+  border: 1px solid #3a2f66;
+  border-radius: 8px;
+}
+.beneficio span { font-size: 2rem; }
+.beneficio h3 { font-size: 1.05rem; margin: 6px 0 2px; color: var(--lila); }
+.beneficio p { margin: 0; font-size: .9rem; color: #bdb8d6; }
+
 .juego {
   height: 100%;
   padding: 16px;
-  border: 1px solid #8a2be2;
+  border: 1px solid var(--morado);
   border-radius: 8px;
+  background-color: #17142a;
+  transition: transform .2s, box-shadow .2s;
 }
+.juego:hover { transform: translateY(-4px); box-shadow: 0 0 16px rgba(138, 43, 226, .6); }
+.portada {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 110px;
+  border-radius: 6px;
+  font-size: 3rem;
+}
+.plat-PS5 { background: linear-gradient(135deg, #003791, #0070d1); }
+.plat-Xbox { background: linear-gradient(135deg, #0e7a0d, #107c10 40%, #3aa63a); }
+.plat-Switch { background: linear-gradient(135deg, #b5121b, #e60012); }
+.plat-PC { background: linear-gradient(135deg, #4b1a8f, #8a2be2); }
+.badge-oferta {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  font-size: .8rem;
+  font-weight: bold;
+  color: #12101f;
+  background-color: var(--neon);
+  border-radius: 999px;
+}
+.precio { color: var(--neon); font-weight: bold; }
+.plat { background-color: var(--morado); }
+
+.resumen li { padding: 4px 0; }
+.item-carrito { border-bottom: 1px solid #3a2f66; }
+.form-control, .form-select {
+  background-color: #12101f;
+  border-color: #3a2f66;
+  color: var(--texto);
+}
+.form-control:focus, .form-select:focus {
+  background-color: #12101f;
+  color: var(--texto);
+  border-color: var(--lila);
+  box-shadow: 0 0 0 .2rem rgba(138, 43, 226, .35);
+}
+
 footer {
   text-align: center;
   padding: 16px;
-  background-color: #1e1a35;
-  border-top: 3px solid #8a2be2;
+  background-color: var(--panel-2);
+  border-top: 3px solid var(--morado);
   font-size: 14px;
 }
+footer p { margin: 2px 0; }
 
 @media (max-width: 700px) {
-  header { padding: 15px; text-align: center; }
-  nav { display: flex; flex-direction: column; gap: 8px; }
-  nav a { margin-right: 0; }
-  section { padding: 12px; margin-bottom: 20px; }
-  button { width: 100%; }
+  .seccion { padding: 12px; margin-bottom: 20px; }
+  .item-carrito { flex-wrap: wrap; }
 }
